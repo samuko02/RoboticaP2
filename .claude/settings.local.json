@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wsl bash *)",
+      "Bash(wsl -d Ubuntu-24.04 -e bash -c \"cd /home/samue/curso_ros2 && source /opt/ros/humble/setup.bash 2>/dev/null || source /opt/ros/jazzy/setup.bash 2>/dev/null; colcon build --packages-select diff_robot_urdf --symlink-install 2>&1 | tail -25\")",
+      "Bash(wsl -d Ubuntu-24.04 -e bash -c \"source /opt/ros/humble/setup.bash 2>/dev/null || source /opt/ros/jazzy/setup.bash 2>/dev/null; source /home/samue/curso_ros2/install/setup.bash 2>/dev/null; xacro /home/samue/curso_ros2/diff_robot_urdf/urdf/tracer_v1.xacro -o /tmp/tracer_check.urdf && echo 'XACRO OK' && grep -c 'imu' /tmp/tracer_check.urdf && echo 'imu_link OK'\")",
+      "Bash(wsl -d Ubuntu-24.04 -e bash -c \"ls /home/samue/curso_ros2/install/diff_robot_urdf/share/diff_robot_urdf/launch/ 2>&1\")",
+      "Bash(wsl -d Ubuntu-24.04 -e bash -c \"grep -n 'curso_ros2\\\\|ros2\\\\|source' ~/.bashrc 2>/dev/null | head -20\")",
+      "Bash(wsl -d Ubuntu-24.04 -e bash -c \"grep -n 'curso_ros2/install' ~/.bashrc\")",
+      "Bash(wsl -d Ubuntu-24.04 -e bash -c \"source /opt/ros/jazzy/setup.bash && source /home/samue/curso_ros2/install/setup.bash && ros2 pkg prefix diff_robot_urdf 2>&1\")",
+      "Bash(wsl -d Ubuntu-24.04 -e bash -c \"source /opt/ros/jazzy/setup.bash && cd /home/samue/curso_ros2 && colcon build --packages-select diff_robot_urdf --symlink-install 2>&1 | tail -5\")",
+      "Read(///wsl.localhost/Ubuntu-24.04/home/samue/**)",
+      "Bash(colcon build *)",
+      "Bash(wsl -d Ubuntu-24.04 -- bash -c \"cd ~/curso_ros2 && colcon build --packages-select diff_robot_urdf --symlink-install 2>&1 | tail -5\")",
+      "Bash(wsl -d Ubuntu-24.04 -- bash -c \"source /opt/ros/jazzy/setup.bash && source /home/samue/curso_ros2/install/setup.bash && ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped '{header: {frame_id: \\\\\"map\\\\\"}, pose: {pose: {position: {x: 0.0, y: 0.0, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}}, covariance: [0.25,0,0,0,0,0, 0,0.25,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0.0685]}}' 2>&1\")"
+    ]
+  }
+}
